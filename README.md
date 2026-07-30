@@ -1,51 +1,71 @@
-# Neural Style Transfer
+# AI Neural Style Transfer
+
+A deep learning web application that applies the artistic style of one image to the content of another using Neural Style Transfer (NST). Upload a content image and a style image, and the app renders a new image that preserves the structure of the content while adopting the visual style — brushstrokes, color palette, and texture — of the reference artwork.
 
 ## Overview
 
-Neural Style Transfer (NST) is a Deep Learning technique that combines the content of one image with the artistic style of another image to generate a new visual representation.
+This project implements a CNN-based Neural Style Transfer pipeline that balances **content preservation** and **style intensity**, allowing users to generate stylized images through a simple web interface.
 
-This project uses a Convolutional Neural Network (CNN) to extract:
-- **Content features** from the input image
-- **Style features** from the style reference image
+## Features
 
-The model then combines both features to create a style-transferred image while preserving the original content structure.
+- Upload any content image and any style image
+- CNN-based feature extraction for content and style representation
+- Adjustable balance between content preservation and style intensity
+- Simple, browser-based interface for image upload and style rendering
+- Outputs a stylized image combining both inputs
 
----
+## Tech Stack
 
-## Project Demo
+- **Language:** Python
+- **Core Technique:** Convolutional Neural Networks (CNN) for feature extraction
+- **Interface:** HTML-based web interface for image upload and rendering
+- **Deployment:** Web app
 
-### NST Demonstration
+## How It Works
 
-<img src="images/NST_Demonstration.png" width="900"/>
+1. **Content Extraction** — A pretrained CNN extracts high-level content features from the content image, capturing its structure and layout.
+2. **Style Extraction** — The same network extracts style features (via feature correlations) from the style image, capturing its textures, colors, and patterns.
+3. **Optimization** — A generated image is iteratively updated to minimize a combined loss function:
+   - **Content Loss** — how much the generated image's content deviates from the content image
+   - **Style Loss** — how much the generated image's style deviates from the style image
+4. **Rendering** — The final stylized image is rendered and served back to the user through the web interface.
 
----
+## Project Timeline
 
-## How Neural Style Transfer Works
+Built between February 2026 and April 2026.
 
-The process consists of three main steps:
+## Getting Started
 
-### 1. Content Image
+```bash
+# Clone the repository
+git clone https://github.com/Aditya-Pujari-9518/<repo-name>.git
+cd <repo-name>
 
-The content image provides the main structure, objects, and details that should be preserved.
+# Install dependencies
+pip install -r requirements.txt
 
-Example:
-- Landscape
-- Portrait
-- Building
-- Natural scene
+# Run the app
+python app.py
+```
 
+Then open your browser at `http://localhost:5000` (or the port specified in the app) to upload images and generate stylized results.
 
-### 2. Style Image
+## Usage
 
-The style image provides artistic characteristics such as:
+1. Launch the app.
+2. Upload a **content image** (the photo you want to stylize).
+3. Upload a **style image** (the artwork whose style you want to apply).
+4. Adjust the style/content balance if the option is available.
+5. Generate and download your stylized image.
 
-- Colors
-- Textures
-- Patterns
-- Brush strokes
-- Artistic appearance
+## Future Improvements
 
+- Add real-time style preview
+- Support batch processing of multiple content images
+- Add a gallery of preset style images
+- Optimize inference speed for faster rendering
 
-### 3. Feature Combination
+## Author
 
-The Deep Learning model extracts features from both images and combines them to create a transformed image.
+**Aditya Pujari**
+GitHub: [Aditya-Pujari-9518](https://github.com/Aditya-Pujari-9518)
